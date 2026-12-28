@@ -1178,6 +1178,15 @@ describe('HTML parser for mrkdwn', () => {
       ).toBe('<!date^1552212000^{date_num}|fallback>')
     })
 
+    it.each(['2019-03-10T10:00:00Z', '2019-03-10T12:00:00+02:00'])(
+      'parses the complete date string %s',
+      (dateTime) => {
+        expect(mrkdwn(<time dateTime={dateTime}>{'{date_num}'}</time>)).toBe(
+          '<!date^1552212000^{date_num}|2019-03-10>',
+        )
+      },
+    )
+
     it('has aliased datetime prop into camelCase prop', () => {
       expect(
         mrkdwn(

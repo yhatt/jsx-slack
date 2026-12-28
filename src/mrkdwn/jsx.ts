@@ -90,11 +90,12 @@ const stringifyHtml = (
       return `<a${buildAttr(props)}>${content}</a>`
     }
     case 'time': {
-      const dateTimeStr = props.dateTime ?? props.datetime
-      const dateInt = Number.parseInt(dateTimeStr, 10)
-      const date = new Date(
-        Number.isNaN(dateInt) ? dateTimeStr : dateInt * 1000,
-      )
+      const dateTime = props.dateTime ?? props.datetime
+      const isTimestamp =
+        typeof dateTime === 'number' ||
+        (typeof dateTime === 'string' &&
+          /^[+-]?\d+(?:\.\d+)?$/.test(dateTime.trim()))
+      const date = new Date(isTimestamp ? Number(dateTime) * 1000 : dateTime)
       const datetime = Math.floor(date.getTime() / 1000)
       const format = text().replace(/\|/g, '\u01c0')
 
